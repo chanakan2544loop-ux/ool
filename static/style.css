@@ -1,0 +1,106 @@
+:root {
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.45);
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.55), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(255,255,255,0.35), transparent 28%),
+    linear-gradient(135deg, #cceeff 0%, #dff7f2 35%, #f7e9ff 100%);
+}
+
+.ocean-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.ocean-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.35) 0 10%, transparent 11%),
+    radial-gradient(circle at 80% 30%, rgba(255,255,255,0.22) 0 8%, transparent 9%),
+    radial-gradient(circle at 50% 80%, rgba(255,255,255,0.18) 0 12%, transparent 13%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+}
+
+.floating-wave {
+  position: absolute;
+  inset: auto -15% -12% -15%;
+  height: 220px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,0.55) 0 18%, transparent 19%),
+    radial-gradient(circle at 10% 20%, rgba(255,255,255,0.28) 0 10%, transparent 11%),
+    radial-gradient(circle at 30% 40%, rgba(255,255,255,0.22) 0 11%, transparent 12%),
+    radial-gradient(circle at 55% 25%, rgba(255,255,255,0.26) 0 10%, transparent 11%),
+    radial-gradient(circle at 78% 35%, rgba(255,255,255,0.20) 0 12%, transparent 13%),
+    radial-gradient(circle at 92% 15%, rgba(255,255,255,0.18) 0 9%, transparent 10%);
+  filter: blur(6px);
+  animation: drift 9s ease-in-out infinite alternate;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.floating-wave.two {
+  bottom: -22%;
+  opacity: 0.4;
+  animation-duration: 12s;
+}
+
+@keyframes drift {
+  from { transform: translateX(-2%) translateY(0px); }
+  to { transform: translateX(2%) translateY(-14px); }
+}
+
+.soft-input {
+  background: rgba(255,255,255,0.78);
+  border: 1px solid rgba(148,163,184,0.25);
+  transition: all .2s ease;
+}
+
+.soft-input:focus {
+  outline: none;
+  border-color: rgba(125, 211, 252, 0.9);
+  box-shadow: 0 0 0 4px rgba(186, 230, 253, 0.65);
+  background: white;
+}
+
+.btn-pastel {
+  background: linear-gradient(135deg, #7dd3fc, #a78bfa);
+  box-shadow: 0 12px 30px rgba(125, 211, 252, 0.35);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.btn-pastel:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 36px rgba(125, 211, 252, 0.45);
+}
+
+.table-glass {
+  background: rgba(255,255,255,0.62);
+  backdrop-filter: blur(12px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .35rem .7rem;
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 600;
+}

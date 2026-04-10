@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarakham น้ำบ่ต้อง</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="ocean-shell min-h-screen text-slate-800">
+  <div class="floating-wave"></div>
+  <div class="floating-wave two"></div>
+
+  <main class="relative z-10 mx-auto flex min-h-screen max-w-6xl items-center px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid w-full gap-8 lg:grid-cols-2 lg:items-center">
+      
+      <section class="space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-sm font-medium shadow-sm backdrop-blur">
+          <span class="h-2.5 w-2.5 rounded-full bg-sky-400"></span>
+          Sarakham น้ำบ่ต้อง
+        </div>
+
+        <h1 class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          ระบบบันทึกข้อมูลลูกค้า
+          <span class="block bg-gradient-to-r from-sky-500 via-cyan-500 to-violet-500 bg-clip-text text-transparent">
+            สวย สะอาด ใช้งานง่าย
+          </span>
+        </h1>
+
+        <p class="mx-auto max-w-xl text-base leading-7 text-slate-700 lg:mx-0">
+          รองรับทั้งมือถือและคอมพิวเตอร์ พร้อมพื้นหลังโทนทะเลแบบ pastel ดูนุ่มตา
+          เหมาะสำหรับเก็บข้อมูลลูกค้าและส่งต่อให้ทีมงานดูในหลังบ้าน
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 sm:max-w-md">
+          <div class="glass-card rounded-2xl p-4 text-left">
+            <p class="text-sm text-slate-500">สถานะ</p>
+            <p class="mt-1 text-lg font-semibold">พร้อมบันทึกข้อมูล</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-left">
+            <p class="text-sm text-slate-500">ระบบ</p>
+            <p class="mt-1 text-lg font-semibold">Flutterless / Flask</p>
+          </div>
+        </div>
+
+        <a href="#lead-form" class="inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white btn-pastel">
+          ไปกรอกข้อมูล
+        </a>
+      </section>
+
+      <section id="lead-form" class="glass-card relative rounded-3xl p-6 sm:p-8">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-slate-900">กรอกข้อมูลลูกค้า</h2>
+          <p class="mt-1 text-sm text-slate-600">ใส่ข้อมูลแล้วกดบันทึกได้เลย</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="mb-5 space-y-3">
+              {% for category, message in messages %}
+                <div class="rounded-2xl border px-4 py-3 text-sm font-medium
+                  {% if category == 'success' %} border-emerald-200 bg-emerald-50 text-emerald-700
+                  {% else %} border-rose-200 bg-rose-50 text-rose-700
+                  {% endif %}">
+                  {{ message }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" class="space-y-4">
+          <div>
+            <label class="mb-1 block text-sm font-semibold text-slate-700">ชื่อ-นามสกุล</label>
+            <input name="full_name" required
+              class="soft-input w-full rounded-2xl px-4 py-3"
+              placeholder="เช่น สมชาย ใจดี">
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-sm font-semibold text-slate-700">เบอร์โทรศัพท์</label>
+              <input name="phone" required
+                class="soft-input w-full rounded-2xl px-4 py-3"
+                placeholder="เช่น 08xxxxxxxx">
+            </div>
+
+            <div>
+              <label class="mb-1 block text-sm font-semibold text-slate-700">อีเมล</label>
+              <input name="email" type="email" required
+                class="soft-input w-full rounded-2xl px-4 py-3"
+                placeholder="name@email.com">
+            </div>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm font-semibold text-slate-700">ประเภทลูกค้า</label>
+            <select name="customer_type" required class="soft-input w-full rounded-2xl px-4 py-3">
+              <option value="">-- เลือกประเภทลูกค้า --</option>
+              <option value="สนใจสินค้า">สนใจสินค้า</option>
+              <option value="สอบถามบริการ">สอบถามบริการ</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-sm font-semibold text-slate-700">หมายเหตุ</label>
+            <textarea name="note" rows="4"
+              class="soft-input w-full rounded-2xl px-4 py-3"
+              placeholder="รายละเอียดเพิ่มเติม เช่น สินค้าที่สนใจ งบประมาณ เวลาที่สะดวกติดต่อ"></textarea>
+          </div>
+
+          <button type="submit" class="btn-pastel w-full rounded-2xl px-5 py-3.5 font-semibold text-white">
+            บันทึกข้อมูล
+          </button>
+        </form>
+
+        <div class="mt-6 text-center text-sm text-slate-600">
+          เข้าหลังบ้านที่ <a href="{{ url_for('admin_login') }}" class="font-semibold text-sky-600 hover:underline">/admin</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>

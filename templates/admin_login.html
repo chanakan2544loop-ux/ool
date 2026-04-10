@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login - Sarakham น้ำบ่ต้อง</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="ocean-shell min-h-screen text-slate-800">
+  <div class="floating-wave"></div>
+  <div class="floating-wave two"></div>
+
+  <main class="relative z-10 mx-auto flex min-h-screen max-w-6xl items-center justify-center px-4 py-10">
+    <section class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-8">
+      <div class="mb-6 text-center">
+        <div class="mx-auto mb-3 inline-flex rounded-full bg-sky-100 px-4 py-2 text-sm font-semibold text-sky-700">
+          เข้าสู่ระบบหลังบ้าน
+        </div>
+        <h1 class="text-2xl font-bold text-slate-900">Sarakham น้ำบ่ต้อง</h1>
+        <p class="mt-1 text-sm text-slate-600">เฉพาะผู้ดูแลระบบ</p>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="mb-5 space-y-3">
+            {% for category, message in messages %}
+              <div class="rounded-2xl border px-4 py-3 text-sm font-medium
+                {% if category == 'success' %} border-emerald-200 bg-emerald-50 text-emerald-700
+                {% else %} border-rose-200 bg-rose-50 text-rose-700
+                {% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" class="space-y-4">
+        <div>
+          <label class="mb-1 block text-sm font-semibold text-slate-700">Username</label>
+          <input name="username" required class="soft-input w-full rounded-2xl px-4 py-3" placeholder="Enter username">
+        </div>
+
+        <div>
+          <label class="mb-1 block text-sm font-semibold text-slate-700">Password</label>
+          <input name="password" type="password" required class="soft-input w-full rounded-2xl px-4 py-3" placeholder="Enter password">
+        </div>
+
+        <button type="submit" class="btn-pastel w-full rounded-2xl px-5 py-3.5 font-semibold text-white">
+          เข้าสู่ระบบ
+        </button>
+      </form>
+
+      <div class="mt-6 text-center text-sm">
+        <a href="{{ url_for('index') }}" class="font-semibold text-sky-600 hover:underline">กลับหน้าหลัก</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Sarakham น้ำบ่ต้อง</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="ocean-shell min-h-screen text-slate-800">
+  <div class="floating-wave"></div>
+  <div class="floating-wave two"></div>
+
+  <main class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="mb-6 flex flex-col gap-4 rounded-3xl glass-card p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="text-sm font-medium text-slate-600">ระบบหลังบ้าน</p>
+        <h1 class="text-3xl font-bold text-slate-900">ข้อมูลลูกค้าทั้งหมด</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="badge bg-white/80 text-slate-700">
+          จำนวนทั้งหมด: {{ total_customers }}
+        </div>
+        <a href="{{ url_for('logout') }}" class="badge bg-rose-100 text-rose-700 hover:bg-rose-200">
+          ออกจากระบบ
+        </a>
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-5 space-y-3">
+          {% for category, message in messages %}
+            <div class="rounded-2xl border px-4 py-3 text-sm font-medium
+              {% if category == 'success' %} border-emerald-200 bg-emerald-50 text-emerald-700
+              {% else %} border-rose-200 bg-rose-50 text-rose-700
+              {% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="overflow-hidden rounded-3xl glass-card">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-white/70 text-left">
+          <thead class="bg-white/50">
+            <tr>
+              <th class="px-4 py-4 text-sm font-bold text-slate-700">#</th>
+              <th class="px-4 py-4 text-sm font-bold text-slate-700">ชื่อ-นามสกุล</th>
+              <th class="px-4 py-4 text-sm font-bold text-slate-700">เบอร์โทรศัพท์</th>
+              <th class="px-4 py-4 text-sm font-bold text-slate-700">อีเมล</th>
+              <th class="px-4 py-4 text-sm font-bold text-slate-700">ประเภทลูกค้า</th>
+              <th class="px-4 py-4 text-sm font-bold text-slate-700">หมายเหตุ</th>
+              <th class="px-4 py-4 text-sm font-bold text-slate-700">วันที่บันทึก</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/60">
+            {% if customers %}
+              {% for customer in customers %}
+                <tr class="hover:bg-white/40 transition">
+                  <td class="px-4 py-4 text-sm text-slate-600">{{ customer.id }}</td>
+                  <td class="px-4 py-4 font-medium text-slate-900">{{ customer.full_name }}</td>
+                  <td class="px-4 py-4 text-slate-700">{{ customer.phone }}</td>
+                  <td class="px-4 py-4 text-slate-700">{{ customer.email }}</td>
+                  <td class="px-4 py-4">
+                    {% if customer.customer_type == "สนใจสินค้า" %}
+                      <span class="badge bg-sky-100 text-sky-700">{{ customer.customer_type }}</span>
+                    {% else %}
+                      <span class="badge bg-violet-100 text-violet-700">{{ customer.customer_type }}</span>
+                    {% endif %}
+                  </td>
+                  <td class="px-4 py-4 text-slate-700">{{ customer.note or "-" }}</td>
+                  <td class="px-4 py-4 text-slate-600">{{ customer.created_at }}</td>
+                </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td colspan="7" class="px-4 py-10 text-center text-slate-600">
+                  ยังไม่มีข้อมูลลูกค้า
+                </td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-6 text-sm text-slate-600">
+      กลับไปหน้า <a href="{{ url_for('index') }}" class="font-semibold text-sky-600 hover:underline">ฟอร์มบันทึกข้อมูล</a>
+    </div>
+  </main>
+</body>
+</html>
